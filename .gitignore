@@ -1,0 +1,6 @@
+# Ignore heavy image/mask folders & Python caches
+data/cropped_sem/
+data/masks/
+__pycache__/
+*.pyc
+.venv/
