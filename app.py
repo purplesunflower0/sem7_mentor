@@ -8,8 +8,8 @@ import matplotlib.pyplot as plt
 from skimage.measure import regionprops_table
 
 st.set_page_config(page_title="PowderSight | SEM Flowability Inspector", layout="wide")
-st.title("🔬 PowderSight: Automated SEM Powder Morphology & Flowability System")
-st.caption("Instance-segmented metallurgical inspection (ASTM B213 Hall Flowmeter Proxy)")
+st.title("Automated SEM Powder Morphology & Flowability System")
+st.caption("Instance-segmented metallurgical inspection")
 
 @st.cache_resource
 def load_assets():
@@ -24,7 +24,7 @@ tier_a, tier_b, batches_df = load_assets()
 st.sidebar.header("1. Select Powder Batch")
 split_filter = st.sidebar.radio("Dataset Split", ["test", "train"], index=0)
 subset = batches_df[batches_df["split"] == split_filter]
-selected_img = st.sidebar.selectbox("SEM Micrograph", subset["image_name"].tolist())
+selected_img = st.sidebar.selectbox("Choose an SEM Micrograph", subset["image_name"].tolist())
 
 st.sidebar.markdown("---")
 st.sidebar.info("**Color Legend (Tier A)**\n- 🟢 **Green:** Spherical (Free-flowing)\n- 🟡 **Amber:** Elongated\n- 🔴 **Red:** Irregular / Satellited")
